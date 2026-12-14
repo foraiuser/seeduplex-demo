@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Seeduplex 实时语音 Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">DOUBAO REALTIME VOICE 3.0</p>
+        <h1>Seeduplex 实时语音</h1>
+        <p class="subtitle">本地安全代理 · 全双工对话 · 官方音色 · 支持打断</p>
+      </div>
+      <div class="status-card">
+        <span id="statusDot" class="dot"></span>
+        <div>
+          <strong id="status">未连接</strong>
+          <small id="logId">Logid：—</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel config-panel">
+      <div class="panel-title">
+        <div>
+          <span class="step">01</span>
+          <h2>会话设置</h2>
+        </div>
+        <span id="keyState" class="pill">读取中</span>
+      </div>
+
+      <div class="grid">
+        <label>
+          <span>音色 ID</span>
+          <input id="voice" value="zh_female_xiaohe_uranus_bigtts">
+        </label>
+        <label>
+          <span>续接 Dialog ID</span>
+          <input id="dialogId" placeholder="留空创建新会话">
+        </label>
+        <label>
+          <span>语速 <b id="speedValue">0</b></span>
+          <input id="speed" type="range" min="-50" max="100" value="20">
+        </label>
+        <label>
+          <span>音量 <b id="loudnessValue">0</b></span>
+          <input id="loudness" type="range" min="-50" max="100" value="6">
+        </label>
+        <label class="toggle-field">
+          <span>自动强制判停</span>
+          <input id="autoCommit" type="checkbox" checked>
+          <em>检测到说话后，静音自动提交</em>
+        </label>
+        <label>
+          <span>静音时长 <b id="silenceMsValue">900ms</b></span>
+          <input id="silenceMs" type="range" min="500" max="3000" step="100" value="900">
+        </label>
+        <label>
+          <span>噪声门限 <b id="noiseThresholdValue">0.025</b></span>
+          <input id="noiseThreshold" type="range" min="0.008" max="0.08" step="0.002" value="0.025">
+        </label>
+        <label>
+          <span>最长单轮 <b id="maxUtteranceValue">15s</b></span>
+          <input id="maxUtterance" type="range" min="5" max="30" step="1" value="15">
+        </label>
+        <label class="toggle-field">
+          <span>本地插话打断</span>
+          <input id="localBargeIn" type="checkbox" checked>
+          <em>不等服务端识别首字，检测到人声立即打断</em>
+        </label>
+        <label class="toggle-field">
+          <span>联网搜索</span>
+          <input id="webSearchEnabled" type="checkbox" checked>
+          <em id="webSearchState">豆包搜索</em>
+        </label>
+        <label>
+          <span>插话持续 <b id="bargeInMsValue">180ms</b></span>
+          <input id="bargeInMs" type="range" min="80" max="800" step="20" value="180">
+        </label>
+      </div>
+
+      <label class="wide">
+        <span>系统提示词</span>
+        <textarea id="instructions" rows="4"></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="connectBtn" class="primary">开始实时对话</button>
+        <button id="muteBtn" disabled>关闭麦克风</button>
+        <button id="commitBtn" disabled>强制判停</button>
+        <button id="cancelBtn" disabled>打断回答</button>
+        <button id="closeBtn" class="danger" disabled>结束会话</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <section class="panel conversation-panel">
+        <div class="panel-title">
+          <div>
+            <span class="step">02</span>
+            <h2>实时对话</h2>
+          </div>
+          <span id="duration" class="mono">00:00</span>
+        </div>
+
+        <div id="conversation" class="conversation">
+          <div class="empty">连接后开始说话，模型回答会实时播放。</div>
+        </div>
+
+        <div class="wave">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <aside class="panel side-panel">
+        <div class="panel-title">
+          <div>
+            <span class="step">03</span>
+            <h2>指定文本播报</h2>
+          </div>
+        </div>
+        <textarea id="sayText" rows="7" placeholder="输入要播报的文字，点击即可播放，无需开启麦克风"></textarea>
+        <button id="sayBtn" disabled>立即播报</button>
+
+        <div class="web-sources">
+          <h3>网页来源</h3>
+          <div id="webSources"></div>
+        </div>
+
+        <hr>
+
+        <div class="event-head">
+          <h3>事件流</h3>
+          <button id="clearEventsBtn" class="link">清空</button>
+        </div>
+        <pre id="events" class="events"></pre>
+      </aside>
+    </section>
+
+    <footer>
+      API Key 只保存在本机后端，不会进入浏览器或 localStorage。
+      输入音频为 16kHz PCM，模型输出为 24kHz PCM。
+    </footer>
+  </main>
+  <script src="audio-upload.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
